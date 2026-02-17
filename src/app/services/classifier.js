@@ -24,21 +24,28 @@ function detectAlarm(text) {
 }
 
 function findMatches(text) {
+  if (!text || !text.trim()) return [];
+
   const normalized = normalize(text);
-  const matches = [];
-  
-  const fuse = new Fuse(specialties, {
+
+  const normalizedSpecs = specialties.map((s, idx) => ({
+    ...s,
+    _originalIndex: idx,
+    keywords: s.keywords.map((kw) => normalize(kw))
+  }));
+
+  const fuse = new Fuse(normalizedSpecs, {
     keys: ["keywords"],
     threshold: 0.3,
     ignoreLocation: true
   });
-  
-  const results = fuse.search(text);
-  
+
+  const results = fuse.search(normalized);
   if (results.length > 0) {
-    return results.map(r => r.item);
+    return results.map((r) => specialties[r.item._originalIndex]);
   }
-  
+
+  const matches = [];
   for (const spec of specialties) {
     for (const kw of spec.keywords) {
       if (normalized.includes(normalize(kw))) {

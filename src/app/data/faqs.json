@@ -1,5 +1,5 @@
 [
-  { "id": "horarios", "question": "¿Cuáles son los horarios de atención?", "answer": "Lunes a viernes 08:00 a 18:00, sábados 08:00 a 12:00." },
+  { "id": "horarios", "question": "Cuales son los horarios de atención", "answer": "Lunes a viernes 08:00 a 18:00, sábados 08:00 a 12:00." },
   { "id": "agendar", "question": "¿Cómo agendo una cita médica?", "answer": "Puedes agendar por teléfono, en recepción o mediante nuestro portal en línea. Indica especialidad, motivo y preferencia de horario." },
   { "id": "urgencias", "question": "¿Se atienden urgencias?", "answer": "Atendemos urgencias básicas. En casos graves, dirigirse al servicio de emergencias más cercano." },
   { "id": "documentos", "question": "¿Qué documentos necesito para registrarme?", "answer": "Identificación oficial, comprobante de domicilio y datos del seguro si aplica." },
